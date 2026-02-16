@@ -1,0 +1,12 @@
+{
+    "image_formats": [".jpg", ".jpeg", ".png", ".tiff", ".bmp"],
+    "max_image_width_inches": 6.5,
+    "default_font": "Calibri",
+    "default_font_size": 11,
+    "page_margin_cm": 2,
+    "include_gps_data": true,
+    "group_exif_data": true,
+    "resize_large_images": true,
+    "create_title_page": true,
+    "open_after_create": true
+}
