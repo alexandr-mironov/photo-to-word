@@ -48,10 +48,10 @@ cd photo-to-word
 pip install -r requirements.txt
 
 # Run directly
-python main.py "C:\path\to\photos"
+python src/main.py "C:\path\to\photos"
 
 # Build your own executable
-python build_exe.py
+python scripts/build_exe.py
 ```
 ## 📖 Usage Examples
 
@@ -101,9 +101,11 @@ For each photo, the Word document includes:
 ## 📁 Project Structure
 
 ```text
-phototoword/
-├── main.py              # Core application logic
-├── build_exe.py         # Script to build executable
+photo-to-word/
+├── src/ # Source code
+│ ├── main.py # Entry point
+├── scripts/ # Build and utility scripts
+│ └── build_exe.py # Create executable
 ├── requirements.txt     # Python dependencies
 ├── README.md           # This file
 └── icon.ico            # Application icon (optional)

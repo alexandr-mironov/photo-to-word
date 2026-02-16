@@ -46,16 +46,16 @@ def build_exe():
         "--onefile",
         "--clean",
         "--noconfirm",
-        "--distpath=dist",
-        "--workpath=build",
-        "--add-data=README.txt;.",
+        "--distpath=../dist",
+        "--workpath=../build",
+        "--add-data=../README.txt;.",
         "--hidden-import=docx",
         "--hidden-import=docx.opc",
         "--hidden-import=docx.oxml",
         "--hidden-import=PIL",
         "--hidden-import=exifread",
         "--hidden-import=PIL._tkinter_finder",
-        "main.py"
+        "../src/main.py"
     ]
 
     # Добавляем иконку если есть
@@ -71,16 +71,12 @@ def build_exe():
 
     except subprocess.CalledProcessError as e:
         print(f"\n❌ Ошибка сборки: {e}")
-
-        # Пробуем альтернативный способ
-        print("\nПробуем альтернативный способ сборки...")
-        build_exe_simple()
         return
 
     # Копируем README в dist
-    if Path("README.txt").exists():
+    if Path("../README.txt").exists():
         try:
-            shutil.copy("README.txt", "dist/README.txt")
+            shutil.copy("../README.txt", "dist/README.txt")
             print("📝 README скопирован в dist")
         except:
             pass
@@ -89,53 +85,8 @@ def build_exe():
     if sys.platform == 'win32':
         create_shortcut()
 
-    print(f"\n📁 EXE файл находится в: {os.path.abspath('dist')}")
-    print(f"📄 Файл: {os.path.abspath('dist/PhotoToWord.exe')}")
-
-
-def build_exe_simple():
-    """Простой способ сборки - напрямую через PyInstaller API"""
-    try:
-        import PyInstaller.__main__
-
-        args = [
-            'main.py',
-            '--name=PhotoToWord',
-            '--onefile',
-            '--clean',
-            '--noconfirm',
-            '--distpath=dist',
-            '--workpath=build',
-            '--hidden-import=docx',
-            '--hidden-import=docx.opc',
-            '--hidden-import=docx.oxml',
-            '--hidden-import=PIL',
-            '--hidden-import=exifread',
-        ]
-
-        if Path("icon.ico").exists():
-            args.append('--icon=icon.ico')
-
-        PyInstaller.__main__.run(args)
-        print("\n✅ Сборка завершена (альтернативный способ)!")
-
-    except Exception as e:
-        print(f"\n❌ Ошибка альтернативной сборки: {e}")
-        manual_build_instructions()
-
-
-def manual_build_instructions():
-    """Инструкция для ручной сборки"""
-    print("\n" + "=" * 60)
-    print("   РУЧНАЯ СБОРКА:")
-    print("=" * 60)
-    print("\n1. Откройте командную строку в этой папке")
-    print("\n2. Выполните команду:")
-    print("\n   pyinstaller --onefile --name PhotoToWord main.py")
-    print("\n3. Добавьте иконку (если есть):")
-    print("   --icon=icon.ico")
-    print("\n4. EXE файл будет в папке 'dist'")
-    print("\n" + "=" * 60)
+    print(f"\n📁 EXE файл находится в: {os.path.abspath('../dist')}")
+    print(f"📄 Файл: {os.path.abspath('../dist/PhotoToWord.exe')}")
 
 
 def create_shortcut():
@@ -145,7 +96,7 @@ def create_shortcut():
         from win32com.client import Dispatch
 
         desktop = winshell.desktop()
-        target_path = os.path.abspath("dist/PhotoToWord.exe")
+        target_path = os.path.abspath("../dist/PhotoToWord.exe")
 
         if not Path(target_path).exists():
             print(f"Файл {target_path} не найден!")
@@ -173,7 +124,7 @@ def create_sample_files():
     """Создание примеров файлов если их нет"""
 
     # Создаем README если нет
-    if not Path("README.txt").exists():
+    if not Path("../README.txt").exists():
         readme_content = """PhotoToWord - Конвертер фотографий в Word с EXIF
 
 ИНСТРУКЦИЯ:
@@ -200,25 +151,25 @@ def create_sample_files():
    - EXIF данные под каждой фотографией
    - Автоматическое изменение размера изображений
 """
-        with open("README.txt", "w", encoding="utf-8") as f:
+        with open("../README.txt", "w", encoding="utf-8") as f:
             f.write(readme_content)
         print("📝 Создан файл README.txt")
 
     # Создаем requirements.txt если нет
-    if not Path("requirements.txt").exists():
-        with open("requirements.txt", "w", encoding="utf-8") as f:
+    if not Path("../requirements.txt").exists():
+        with open("../requirements.txt", "w", encoding="utf-8") as f:
             f.write("python-docx>=1.0.0\nPillow>=10.0.0\nexifread>=3.0.0\n")
         print("📝 Создан файл requirements.txt")
 
     # Создаем пустой config.json если нужен
-    if not Path("config.json").exists():
+    if not Path("../config.json").exists():
         config = {
             "max_image_width_inches": 6.5,
             "default_font": "Calibri",
             "page_margin_cm": 2
         }
         import json
-        with open("config.json", "w", encoding="utf-8") as f:
+        with open("../config.json", "w", encoding="utf-8") as f:
             json.dump(config, f, indent=2, ensure_ascii=False)
         print("📝 Создан файл config.json")
 
@@ -238,9 +189,8 @@ def main():
 
     # Проверяем основной скрипт
     print("\n2. Проверка основного скрипта...")
-    if not Path("main.py").exists():
+    if not Path("../src/main.py").exists():
         print("❌ Ошибка: Файл main.py не найден!")
-        print("Создайте файл main.py с основным кодом")
         return
 
     # Собираем EXE
@@ -270,7 +220,7 @@ def main():
     print("   ✅ СБОРКА ЗАВЕРШЕНА")
     print("=" * 60)
 
-    input("\nНажмите Enter для выхода...")
+    input("\nНажмите Enter для выхода...") # exit()
 
 
 if __name__ == "__main__":
