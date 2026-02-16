@@ -33,7 +33,7 @@ This application serves as a **practical example** of integrating several Python
 
 ### For Users (No Python needed)
 
-1. Download the latest `PhotoToWord.exe` from [Releases](https://github.com/yourusername/phototoword/releases)
+1. Download the latest `PhotoToWord.exe` from [Releases](https://github.com/alexandr-mironov/photo-to-word/releases)
 2. Drag any folder with photos onto the .exe file
 3. Wait for processing - a Word document will appear in the same folder
 
